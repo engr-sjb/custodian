@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.obsidianvault.daemon</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Replace with actual install path after build -->
+        <string>/usr/local/bin/obsidian_vault_daemon</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>VAULT_ROOT</key>
+        <string>/Users/<USERNAME>/Documents/ObsidianVault</string>
+        <key>ENC_STAGING</key>
+        <string>/Users/<USERNAME>/.obsidian_vault/staging</string>
+        <key>STORE_PATH</key>
+        <string>/Users/<USERNAME>/.obsidian_vault/keystore.json</string>
+        <!-- VAULT_PASSWORD is intentionally omitted here.
+             The daemon reads it from Keychain on startup via a helper call.
+             Set it once with: security add-generic-password -s obsidian_vault -a vault -w <PASSWORD> -->
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/obsidian_vault_daemon.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/obsidian_vault_daemon_err.log</string>
+</dict>
+</plist>
